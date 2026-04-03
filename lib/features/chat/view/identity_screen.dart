@@ -4,7 +4,7 @@ import '../../../core/services/firestore_service.dart';
 import '../model/user_identity_model.dart';
 import 'chat_screen.dart';
 
-class IdentityScreen extends StatelessWidget {
+class IdentityScreen extends StatefulWidget {
   final UserIdentity identity;
   final String roomId;
 
@@ -15,8 +15,17 @@ class IdentityScreen extends StatelessWidget {
   });
 
   @override
+  State<IdentityScreen> createState() =>
+      _IdentityScreenState();
+}
+
+class _IdentityScreenState
+    extends State<IdentityScreen> {
+
+  bool _isLoading = false;
+
+  @override
   Widget build(BuildContext context) {
-    bool _isLoading = false;
 
     return Scaffold(
       backgroundColor:
@@ -57,17 +66,22 @@ class IdentityScreen extends StatelessWidget {
                         Color(0xFF9AA0A6),
                       ),
                     ),
+
                     const SizedBox(
                         height: 10),
+
                     CircleAvatar(
                       radius: 60,
                       backgroundImage:
                       NetworkImage(
-                          identity.avatar),
+                          widget.identity.avatar),
                     ),
+
                     const SizedBox(height: 20),
+
                     Text(
-                      identity.name.replaceAll(" ", "\n"),
+                      widget.identity.name
+                          .replaceAll(" ", "\n"),
                       textAlign:
                       TextAlign.center,
                       style:
@@ -105,24 +119,41 @@ class IdentityScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: () async {
-                    setState(() => _isLoading = false);
-                    final firestore = FirestoreService();
-                    await firestore.addMember(
-                      roomId: roomId,
-                      userId: identity.id,
-                      name: identity.name,
-                      avatar: identity.avatar,
+                  onPressed: _isLoading
+                      ? null
+                      : () async {
+
+                    setState(() {
+                      _isLoading = true;
+                    });
+
+                    final firestore =
+                    FirestoreService();
+
+                    await firestore
+                        .addMember(
+                      roomId:
+                      widget.roomId,
+                      userId:
+                      widget.identity.id,
+                      name:
+                      widget.identity.name,
+                      avatar:
+                      widget.identity.avatar,
                     );
+
+                    if (!mounted) return;
+
                     Navigator
                         .pushReplacement(
                       context,
                       MaterialPageRoute(
                         builder: (_) =>
                             ChatScreen(
-                              roomId: roomId,
+                              roomId:
+                              widget.roomId,
                               identity:
-                              identity,
+                              widget.identity,
                             ),
                       ),
                     );
@@ -147,9 +178,19 @@ class IdentityScreen extends StatelessWidget {
                     ),
                   ),
 
-                  child: const Text(
+                  child: _isLoading
+                      ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child:
+                    CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color:
+                      Colors.black,
+                    ),
+                  )
+                      : const Text(
                     "Acknowledge and continue",
-
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight:
