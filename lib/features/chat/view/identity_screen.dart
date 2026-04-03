@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/services/firestore_service.dart';
 import '../model/user_identity_model.dart';
 import 'chat_screen.dart';
 
@@ -15,63 +16,150 @@ class IdentityScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool _isLoading = false;
+
     return Scaffold(
+      backgroundColor:
+      const Color(0xFF05060A),
+
       body: SafeArea(
         child: Padding(
           padding:
           const EdgeInsets.all(24),
           child: Column(
-            mainAxisAlignment:
-            MainAxisAlignment.center,
             children: [
-              const Text(
-                "For this room, you are",
-                style: TextStyle(
-                  fontSize: 16,
+              const Spacer(),
+
+              /// CARD
+              Container(
+                width: double.infinity,
+                padding:
+                const EdgeInsets.all(24),
+
+                decoration: BoxDecoration(
+                  color:
+                  const Color(0xFF0B1220),
+
+                  borderRadius:
+                  BorderRadius.circular(
+                      20),
+                ),
+
+                child: Column(
+                  children: [
+                    const Text(
+                      "For this room, you are",
+                      textAlign:
+                      TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 14,
+                        color:
+                        Color(0xFF9AA0A6),
+                      ),
+                    ),
+                    const SizedBox(
+                        height: 10),
+                    CircleAvatar(
+                      radius: 60,
+                      backgroundImage:
+                      NetworkImage(
+                          identity.avatar),
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      identity.name.replaceAll(" ", "\n"),
+                      textAlign:
+                      TextAlign.center,
+                      style:
+                      const TextStyle(
+                        fontSize: 36,
+                        fontWeight:
+                        FontWeight.w800,
+                        height: 1.1,
+                        color: Color(
+                            0xFFB6F34A),
+                      ),
+                    ),
+
+                    const SizedBox(
+                        height: 16),
+
+                    const Text(
+                      "This is your anonymous identifier, visible only to others in this room.",
+                      textAlign:
+                      TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color:
+                        Color(0xFF9AA0A6),
+                      ),
+                    ),
+                  ],
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 28),
 
-              CircleAvatar(
-                radius: 40,
-                backgroundImage:
-                NetworkImage(
-                    identity.avatar),
-              ),
-
-              const SizedBox(height: 20),
-
-              Text(
-                identity.name,
-                style: const TextStyle(
-                  fontSize: 28,
-                  fontWeight:
-                  FontWeight.bold,
-                ),
-              ),
-
-              const SizedBox(height: 40),
-
+              /// BUTTON
               SizedBox(
                 width: double.infinity,
-                height: 50,
+                height: 56,
                 child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.pushReplacement(
+                  onPressed: () async {
+                    setState(() => _isLoading = false);
+                    final firestore = FirestoreService();
+                    await firestore.addMember(
+                      roomId: roomId,
+                      userId: identity.id,
+                      name: identity.name,
+                      avatar: identity.avatar,
+                    );
+                    Navigator
+                        .pushReplacement(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => ChatScreen(
-                          roomId: roomId,
-                          identity: identity,
-                        ),
+                        builder: (_) =>
+                            ChatScreen(
+                              roomId: roomId,
+                              identity:
+                              identity,
+                            ),
                       ),
                     );
                   },
+
+                  style:
+                  ElevatedButton
+                      .styleFrom(
+                    backgroundColor:
+                    const Color(
+                        0xFFB6F34A),
+
+                    foregroundColor:
+                    Colors.black,
+
+                    shape:
+                    RoundedRectangleBorder(
+                      borderRadius:
+                      BorderRadius
+                          .circular(
+                          16),
+                    ),
+                  ),
+
                   child: const Text(
-                      "Acknowledge and continue"),
+                    "Acknowledge and continue",
+
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight:
+                      FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
+
+              const Spacer(),
             ],
           ),
         ),

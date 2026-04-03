@@ -1,17 +1,85 @@
-# rumour
+# Rumour — Anonymous Room Code Chat App
 
-A new Flutter project.
+## Tech Stack
 
-## Getting Started
+Flutter
+Firebase Cloud Firestore
+SharedPreferences
+HTTP API
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## Features
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+* Join or create chat room using room code
+* Random anonymous identity per room
+* Realtime messaging
+* Pagination for chat history
+* Offline persistence
+* Date separators
+* Dark and light mode
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## Architecture
+
+The app follows MVVM architecture.
+
+### Structure
+
+lib/
+
+core/
+services/
+utils/
+
+features/
+
+room/
+view/
+model/
+
+chat/
+view/
+model/
+
+---
+
+## Firestore Data Structure
+
+rooms (collection)
+
+roomId (document)
+
+messages (subcollection)
+
+messageId
+
+text
+senderId
+senderName
+timestamp
+
+---
+
+## How to Run
+
+flutter pub get
+
+flutter run
+
+---
+
+## APK
+
+Download APK:
+
+[Add Google Drive link]
+
+---
+
+## Demo Video
+
+Watch demo:
+
+[Add video link]

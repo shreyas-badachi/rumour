@@ -20,6 +20,25 @@ class FirestoreService {
       print("Room exists");
     }
   }
+
+  Future<void> addMember({
+    required String roomId,
+    required String userId,
+    required String name,
+    required String avatar,
+  }) async {
+    await _firestore
+        .collection("rooms")
+        .doc(roomId)
+        .collection("members")
+        .doc(userId)
+        .set({
+      "name": name,
+      "avatar": avatar,
+      "joinedAt":
+      FieldValue.serverTimestamp(),
+    });
+  }
   Future<void> sendMessage({
     required String roomId,
     required String text,

@@ -41,7 +41,7 @@ class IdentityService {
 
     final avatar =
     data["results"][0]["picture"]
-    ["thumbnail"];
+    ["large"];
 
     final identity = UserIdentity(
       id: _uuid.v4(),
